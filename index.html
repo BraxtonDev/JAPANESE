@@ -15,10 +15,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,
 button{font:inherit;color:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
 h1{margin:0;font-size:19px}
+h2{margin:6px 0 8px;font-size:22px}
+h3{margin:16px 2px 8px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 main{padding:12px 14px calc(88px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 0 7px;font-size:11px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button b{font-size:22px;font-weight:600}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 0 7px;font-size:10.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+nav button b{font-size:21px;font-weight:600}
 nav button.on{color:var(--red)}
 .seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:10px}
 .seg button{flex:1;border:0;background:transparent;padding:8px 4px;border-radius:9px;font-size:14px}
@@ -27,7 +29,8 @@ nav button.on{color:var(--red)}
 .chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:14px}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
 .tog{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin:4px 2px 8px}
-.link{border:0;background:none;color:var(--red);font-size:14px}
+.togs{display:flex;gap:16px;flex-wrap:wrap}
+.link{border:0;background:none;color:var(--red);font-size:14px;padding:4px 0}
 .stats{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin:6px 2px 8px}
 .grid{display:grid;gap:6px;margin-top:6px}
 .grid span{display:block}
@@ -45,6 +48,7 @@ nav button.on{color:var(--red)}
 .primary{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:600;font-size:17px}
 .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.card p{margin:6px 0}
 .ph{display:flex;gap:10px;align-items:center}
 .ph .tx{flex:1;min-width:0}
 .jp{font-size:20px;font-weight:600}
@@ -80,6 +84,28 @@ td:first-child{font-weight:600;white-space:nowrap}
 ul{padding-left:20px;margin:6px 0 12px}
 li{margin-bottom:5px}
 .empty{text-align:center;color:var(--mut);padding:30px 0}
+.bar{height:8px;background:var(--line);border-radius:99px;margin:0 2px 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.lesson{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.lesson .tx{flex:1;min-width:0}
+.num{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.num.dn{background:var(--ok)}
+.opts1{display:grid;gap:8px;margin-top:8px}
+.opts1 .opt{font-size:16px;padding:12px;text-align:left}
+.bub{max-width:88%;padding:10px 14px;border-radius:18px;margin:8px 0;position:relative}
+.npc{background:var(--card);border:1px solid var(--line);border-top-left-radius:4px}
+.me{margin-left:auto;background:var(--red);color:#fff;border-top-right-radius:4px}
+.jp2{font-size:18px;font-weight:600;display:block}
+.rm{font-size:13px;color:var(--red);display:block}
+.em{font-size:13px;color:var(--mut);display:block}
+.me .rm,.me .em{color:rgba(255,255,255,.88)}
+.bub .ib{width:34px;height:34px;margin-top:6px;font-size:13px}
+.choice{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-top:8px}
+.choice.bad{border-color:var(--bad);background:var(--badbg)}
+.why{color:var(--bad);font-size:13px;margin-top:4px}
+.pick{font-size:13px;color:var(--mut);margin:14px 2px 0}
+.scene{display:block;width:100%;text-align:left}
+.scene b{font-size:17px}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:30;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 </style>
@@ -88,10 +114,12 @@ li{margin-bottom:5px}
 <header><h1>旅 Nihongo Trip Helper</h1></header>
 <main id="app"></main>
 <nav>
+  <button data-a="tab" data-t="course"><b>学</b>Learn</button>
   <button data-a="tab" data-t="kana"><b>あ</b>Kana</button>
   <button data-a="tab" data-t="ph"><b>話</b>Phrases</button>
+  <button data-a="tab" data-t="rp"><b>会</b>Talk</button>
   <button data-a="tab" data-t="kj"><b>漢</b>Kanji</button>
-  <button data-a="tab" data-t="ref"><b>参</b>Reference</button>
+  <button data-a="tab" data-t="ref"><b>参</b>Ref</button>
 </nav>
 <div id="toast"></div>
 <script>
@@ -143,6 +171,121 @@ const KANA = {
   hira: { basic: build(ROM, HIRA), dakuten: build(ROM2, HIRA2), combo: build(ROM3, HIRA3) },
   kata: { basic: build(ROM, KATA), dakuten: build(ROM2, KATA2), combo: build(ROM3, KATA3) }
 };
+
+// COURSE DATA (items are [japanese, romaji, english]; quiz is [question, options, answer index]) ----
+const LESSONS = [
+{ t: 'Say hello', jp: 'あいさつ',
+  tips: ['Konnichiwa works from late morning to early evening. Use ohayō gozaimasu before about 10am and konbanwa at night.', 'A small bow or nod goes with every greeting and thank-you. Tourists are not expected to bow deeply.', 'Arigatō gozaimasu is the polite "thank you". Plain arigatō is for friends.'],
+  items: [['こんにちは', 'Konnichiwa', 'Hello / Good afternoon'], ['おはようございます', 'Ohayō gozaimasu', 'Good morning'], ['こんばんは', 'Konbanwa', 'Good evening'], ['ありがとうございます', 'Arigatō gozaimasu', 'Thank you very much'], ['すみません', 'Sumimasen', 'Excuse me / Sorry / Thanks'], ['さようなら', 'Sayōnara', 'Goodbye']],
+  quiz: [['What do you say in the morning?', ['こんばんは', 'おはようございます', 'さようなら'], 1], ['Which one gets a waiter\'s attention?', ['すみません', 'ごめんなさい', 'いただきます'], 0], ['The polite way to say thank you is...', ['ありがとうございます', 'はい', 'こんにちは'], 0]] },
+{ t: 'Introduce yourself', jp: '自己紹介',
+  tips: ['Pattern: 私は ___ です (Watashi wa ___ desu) means "I am ___".', 'The particle は is written "ha" but pronounced "wa" when it marks the topic.', 'Finish with よろしくお願いします (Yoroshiku onegaishimasu), a polite "please treat me well".'],
+  items: [['はじめまして', 'Hajimemashite', 'Nice to meet you'], ['私はジョンです', 'Watashi wa Jon desu', 'I am John'], ['アメリカから来ました', 'Amerika kara kimashita', 'I came from America'], ['旅行で来ました', 'Ryokō de kimashita', 'I came for travel'], ['よろしくお願いします', 'Yoroshiku onegaishimasu', 'Pleased to meet you']],
+  quiz: [['In 私は, the particle は is pronounced...', ['ha', 'wa', 'o'], 1], ['Best way to end an introduction?', ['よろしくお願いします', 'さようなら', 'すみません'], 0], ['"Watashi wa Anna desu" means...', ['I am Anna', 'Where is Anna?', 'Thank you, Anna'], 0]] },
+{ t: 'Simple sentences', jp: '文の基本',
+  tips: ['X は Y です means "X is Y". There is no word for "a" or "the".', 'Add か to the end to make a question: これはお茶ですか。', 'これ (kore) is "this", それ (sore) is "that near you", あれ (are) is "that over there".'],
+  items: [['これはお茶です', 'Kore wa ocha desu', 'This is tea'], ['これは何ですか', 'Kore wa nan desu ka?', 'What is this?'], ['それは寿司です', 'Sore wa sushi desu', 'That is sushi'], ['あれは駅ですか', 'Are wa eki desu ka?', 'Is that over there a station?'], ['はい、そうです', 'Hai, sō desu', 'Yes, that is right'], ['いいえ、違います', 'Iie, chigaimasu', 'No, that is not right']],
+  quiz: [['Which word turns a sentence into a question?', ['か', 'は', 'です'], 0], ['Which word means "that over there"?', ['これ', 'それ', 'あれ'], 2], ['What does これは水ですか mean?', ['Is this water?', 'Water, please', 'Where is the water?'], 0]] },
+{ t: 'Numbers and prices', jp: '数字と値段',
+  tips: ['Count 1 to 10: いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう. Then 11 is じゅういち and 20 is にじゅう.', 'Prices end in 円 (en). Ask いくらですか (Ikura desu ka?).', 'Hundreds and thousands change sound: 300 sanbyaku, 600 roppyaku, 800 happyaku, 3,000 sanzen.'],
+  items: [['一二三四五', 'ichi, ni, san, yon, go', 'One to five'], ['六七八九十', 'roku, nana, hachi, kyū, jū', 'Six to ten'], ['いくらですか', 'Ikura desu ka?', 'How much is it?'], ['五百円です', 'Gohyaku-en desu', 'It is 500 yen'], ['千二百円です', 'Sen nihyaku-en desu', 'It is 1,200 yen'], ['三千円です', 'Sanzen-en desu', 'It is 3,000 yen']],
+  quiz: [['How do you ask a price?', ['いくらですか', '何時ですか', 'どこですか'], 0], ['五百円 is how many yen?', ['50', '500', '5,000'], 1], ['What does 十 mean?', ['ten', 'hundred', 'one'], 0]] },
+{ t: 'Asking for things', jp: 'お願い',
+  tips: ['Pattern: ___ をください (o kudasai) means "please give me ___".', 'お願いします (onegaishimasu) is the all-purpose "please" when you request service.', 'You can always point and say これ (kore), "this one". It works everywhere.'],
+  items: [['これをください', 'Kore o kudasai', 'This one, please'], ['水をください', 'Mizu o kudasai', 'Water, please'], ['お茶をください', 'Ocha o kudasai', 'Tea, please'], ['もう一つお願いします', 'Mō hitotsu onegaishimasu', 'One more, please'], ['二つお願いします', 'Futatsu onegaishimasu', 'Two, please'], ['ありがとうございます', 'Arigatō gozaimasu', 'Thank you very much']],
+  quiz: [['How do you say "Water, please"?', ['水をください', '水はどこですか', '水です'], 0], ['The particle を marks...', ['the thing you want', 'the place you go', 'a question'], 0], ['What does 二つ mean?', ['one item', 'two items', 'three items'], 1]] },
+{ t: 'Where is it?', jp: 'どこですか',
+  tips: ['Pattern: ___ はどこですか (wa doko desu ka?) means "Where is ___?"', 'Directions: 右 (migi) right, 左 (hidari) left, まっすぐ (massugu) straight ahead.', 'Handy places: トイレ (toilet), 駅 (station), ホテル (hotel), コンビニ (convenience store).'],
+  items: [['トイレはどこですか', 'Toire wa doko desu ka?', 'Where is the toilet?'], ['駅はどこですか', 'Eki wa doko desu ka?', 'Where is the station?'], ['ホテルはどこですか', 'Hoteru wa doko desu ka?', 'Where is the hotel?'], ['右です', 'Migi desu', 'It is on the right'], ['左です', 'Hidari desu', 'It is on the left'], ['まっすぐです', 'Massugu desu', 'It is straight ahead'], ['あそこです', 'Asoko desu', 'It is over there']],
+  quiz: [['What does 左 mean?', ['right', 'left', 'straight'], 1], ['How do you ask "Where is the station?"', ['駅はどこですか', '駅です', '駅をください'], 0], ['What does まっすぐ mean?', ['turn back', 'straight ahead', 'stop'], 1]] },
+{ t: 'Eating out', jp: 'レストラン',
+  tips: ['Staff call out いらっしゃいませ (Irasshaimase) when you enter. You do not need to answer.', 'Say 二人です (Futari desu) for two people. Holding up fingers helps too.', 'Say いただきます before you eat and ごちそうさまでした after.', 'There is no tipping. You usually pay at the register on your way out.'],
+  items: [['二人です', 'Futari desu', 'Two people'], ['メニューをください', 'Menyū o kudasai', 'Menu, please'], ['おすすめは何ですか', 'Osusume wa nan desu ka?', 'What do you recommend?'], ['これをください', 'Kore o kudasai', 'This one, please'], ['いただきます', 'Itadakimasu', 'Said before eating'], ['ごちessentially', 'x', 'x']],
+  quiz: [] },
+{ t: 'Trains', jp: '電車',
+  tips: ['At the ticket gate (改札 kaisatsu) tap your IC card or insert your ticket.', 'Ask 何番線ですか (Nan-bansen desu ka?) to find your platform.', 'Transfer is 乗り換え (norikae) and exit is 出口 (deguchi).', 'Big stations have dozens of exits. Check your map app for the right 出口.'],
+  items: [['切符はどこで買えますか', 'Kippu wa doko de kaemasu ka?', 'Where can I buy a ticket?'], ['何番線ですか', 'Nan-bansen desu ka?', 'Which platform is it?'], ['この電車は京都に行きますか', 'Kono densha wa Kyōto ni ikimasu ka?', 'Does this train go to Kyoto?'], ['乗り換えはどこですか', 'Norikae wa doko desu ka?', 'Where do I transfer?'], ['次の駅は何ですか', 'Tsugi no eki wa nan desu ka?', 'What is the next station?'], ['出口はどこですか', 'Deguchi wa doko desu ka?', 'Where is the exit?']],
+  quiz: [['What does 出口 mean?', ['entrance', 'exit', 'platform'], 1], ['What does 乗り換え mean?', ['ticket', 'transfer', 'fare'], 1], ['How do you check where a train goes?', ['この電車は京都に行きますか', 'いくらですか', 'ごちそうさまでした'], 0]] },
+{ t: 'Shopping', jp: '買い物',
+  tips: ['Say 見ているだけです (Mite iru dake desu) when staff ask if you need help and you are browsing.', 'Ask カードは使えますか before paying. Some small shops are cash only.', 'For tax-free shopping, bring your passport and ask 免税できますか.', 'Sizes: 大きい (ōkii) is bigger and 小さい (chiisai) is smaller.'],
+  items: [['見ているだけです', 'Mite iru dake desu', 'I am just looking'], ['試着できますか', 'Shichaku dekimasu ka?', 'Can I try it on?'], ['大きいサイズはありますか', 'Ōkii saizu wa arimasu ka?', 'Do you have a bigger size?'], ['小さいサイズはありますか', 'Chiisai saizu wa arimasu ka?', 'Do you have a smaller size?'], ['カードは使えますか', 'Kādo wa tsukaemasu ka?', 'Can I use a card?'], ['免税できますか', 'Menzei dekimasu ka?', 'Can I get tax-free?'], ['袋はいりません', 'Fukuro wa irimasen', 'I do not need a bag']],
+  quiz: [['How do you say "I am just looking"?', ['見ているだけです', '試着できますか', 'いくらですか'], 0], ['What does 小さい mean?', ['big', 'small', 'cheap'], 1], ['What should you bring for tax-free shopping?', ['Your passport', 'Your hotel key', 'Your boarding pass'], 0]] },
+{ t: 'Getting help', jp: '困ったとき',
+  tips: ['If you do not understand, say わかりません (Wakarimasen).', 'Ask for a repeat with もう一度お願いします, and for slower speech with ゆっくりお願いします.', 'Emergency numbers: 110 for police, 119 for ambulance and fire.', '助けてください (Tasukete kudasai) means "please help me".'],
+  items: [['わかりません', 'Wakarimasen', 'I do not understand'], ['もう一度お願いします', 'Mō ichido onegaishimasu', 'One more time, please'], ['ゆっくり話してください', 'Yukkuri hanashite kudasai', 'Please speak slowly'], ['英語を話せますか', 'Eigo o hanasemasu ka?', 'Do you speak English?'], ['助けてください', 'Tasukete kudasai', 'Please help me'], ['具合が悪いです', 'Guai ga warui desu', 'I feel sick'], ['救急車を呼んでください', 'Kyūkyūsha o yonde kudasai', 'Please call an ambulance']],
+  quiz: [['Which number do you call for an ambulance?', ['110', '119', '911'], 1], ['How do you say "I do not understand"?', ['わかりません', '大丈夫です', 'ありがとう'], 0], ['What does ゆっくり mean?', ['quickly', 'slowly', 'again'], 1]] }
+];
+// fix lesson 7 (eating out) content
+LESSONS[6].items = [['二人です', 'Futari desu', 'Two people'], ['メニューをください', 'Menyū o kudasai', 'Menu, please'], ['おすすめは何ですか', 'Osusume wa nan desu ka?', 'What do you recommend?'], ['これをください', 'Kore o kudasai', 'This one, please'], ['いただきます', 'Itadakimasu', 'Said before eating'], ['ごちそうさまでした', 'Gochisōsama deshita', 'Said after eating'], ['お会計をお願いします', 'Okaikei o onegaishimasu', 'The check, please']];
+LESSONS[6].quiz = [['Which is said before a meal?', ['いただきます', 'ごちそうさまでした', '乾杯'], 0], ['How do you ask for the bill?', ['お会計をお願いします', 'メニューをください', '二人です'], 0], ['Do you tip in Japan?', ['Yes, about 15%', 'No', 'Only at night'], 1]];
+
+// ROLE-PLAY DATA (choice is [japanese, romaji, english, correct, why]) ----
+const G = (jp, r, en) => [jp, r, en, 1];
+const B = (jp, r, en, why) => [jp, r, en, 0, why];
+const SC = [
+{ t: 'Restaurant', jp: 'レストラン', d: 'You walk into a small restaurant in Kyoto.', turns: [
+  { n: ['いらっしゃいませ！何名様ですか。', 'Irasshaimase! Nan-mei-sama desu ka?', 'Welcome! How many people?'],
+    c: [G('二人です。', 'Futari desu.', 'Two people.'), B('水をください。', 'Mizu o kudasai.', 'Water, please.', 'They asked how many people are in your party.'), B('さようなら。', 'Sayōnara.', 'Goodbye.', 'You just arrived, so this is the wrong moment.')] },
+  { n: ['こちらへどうぞ。メニューです。', 'Kochira e dōzo. Menyū desu.', 'This way, please. Here is the menu.'],
+    c: [G('ありがとうございます。', 'Arigatō gozaimasu.', 'Thank you very much.'), B('いただきます。', 'Itadakimasu.', 'Let us eat.', 'Itadakimasu is for when the food arrives.'), B('お会計をお願いします。', 'Okaikei o onegaishimasu.', 'The check, please.', 'You have not eaten yet.')] },
+  { n: ['ご注文はお決まりですか。', 'Go-chūmon wa okimari desu ka?', 'Are you ready to order?'],
+    c: [G('これをください。', 'Kore o kudasai.', 'This one, please.'), G('おすすめは何ですか。', 'Osusume wa nan desu ka?', 'What do you recommend?'), B('トイレはどこですか。', 'Toire wa doko desu ka?', 'Where is the toilet?', 'Fair question, but it does not answer their question about your order.')] },
+  { n: ['お飲み物はいかがですか。', 'Onomimono wa ikaga desu ka?', 'Would you like something to drink?'],
+    c: [G('水をください。', 'Mizu o kudasai.', 'Water, please.'), G('お茶をお願いします。', 'Ocha o onegaishimasu.', 'Tea, please.'), B('袋はいりません。', 'Fukuro wa irimasen.', 'I do not need a bag.', 'Nobody mentioned a bag here.')] },
+  { n: ['お食事はいかがでしたか。', 'Oshokuji wa ikaga deshita ka?', 'How was your meal?'],
+    c: [G('美味しかったです。ごちそうさまでした。', 'Oishikatta desu. Gochisōsama deshita.', 'It was delicious. Thank you for the meal.'), B('いただきます。', 'Itadakimasu.', 'Let us eat.', 'You say this before eating, not after.'), B('わかりません。', 'Wakarimasen.', 'I do not understand.', 'You can understand this one: they ask how the meal was.')] }
+] },
+{ t: 'Convenience store', jp: 'コンビニ', d: 'You are paying at a konbini counter.', turns: [
+  { n: ['レジ袋はご利用ですか。', 'Rejibukuro wa goriyō desu ka?', 'Would you like a bag?'],
+    c: [G('袋はいりません。', 'Fukuro wa irimasen.', 'I do not need a bag.'), G('袋をお願いします。', 'Fukuro o onegaishimasu.', 'A bag, please.'), B('駅はどこですか。', 'Eki wa doko desu ka?', 'Where is the station?', 'They asked about a bag.')] },
+  { n: ['お弁当は温めますか。', 'Obentō wa atatamemasu ka?', 'Shall I heat up your bento?'],
+    c: [G('お願いします。', 'Onegaishimasu.', 'Yes, please.'), G('いいえ、大丈夫です。', 'Iie, daijōbu desu.', 'No, I am fine.'), B('二人です。', 'Futari desu.', 'Two people.', 'This is not about the number of people.')] },
+  { n: ['合計で五百八十円です。', 'Gōkei de gohyaku hachijū-en desu.', 'That is 580 yen in total.'],
+    c: [G('カードは使えますか。', 'Kādo wa tsukaemasu ka?', 'Can I use a card?'), G('現金でお願いします。', 'Genkin de onegaishimasu.', 'Cash, please.'), B('ごちそうさまでした。', 'Gochisōsama deshita.', 'Thank you for the meal.', 'That phrase is for restaurants, after eating.')] },
+  { n: ['ありがとうございました。', 'Arigatō gozaimashita.', 'Thank you very much.'],
+    c: [G('ありがとうございます。', 'Arigatō gozaimasu.', 'Thank you.'), G('どうも。', 'Dōmo.', 'Thanks.'), B('助けてください。', 'Tasukete kudasai.', 'Please help me.', 'Nothing is wrong, so this would alarm the clerk.')] }
+] },
+{ t: 'Buying a train ticket', jp: '切符', d: 'You are at a ticket counter in Tokyo, buying a ticket to Kyoto.', turns: [
+  { n: ['どちらまでですか。', 'Dochira made desu ka?', 'Where to?'],
+    c: [G('京都までお願いします。', 'Kyōto made onegaishimasu.', 'To Kyoto, please.'), B('水をください。', 'Mizu o kudasai.', 'Water, please.', 'They asked about your destination.'), B('トイレはどこですか。', 'Toire wa doko desu ka?', 'Where is the toilet?', 'That does not tell them where you want to go.')] },
+  { n: ['指定席ですか、自由席ですか。', 'Shiteiseki desu ka, jiyūseki desu ka?', 'Reserved seat or non-reserved?'],
+    c: [G('指定席をお願いします。', 'Shiteiseki o onegaishimasu.', 'Reserved, please.'), G('自由席でお願いします。', 'Jiyūseki de onegaishimasu.', 'Non-reserved, please.'), B('美味しいです。', 'Oishii desu.', 'It is delicious.', 'They asked about the seat type, not food.')] },
+  { n: ['一万四千円です。', 'Ichiman yonsen-en desu.', 'That is 14,000 yen.'],
+    c: [G('カードでお願いします。', 'Kādo de onegaishimasu.', 'By card, please.'), G('現金でお願いします。', 'Genkin de onegaishimasu.', 'Cash, please.'), B('袋はいりません。', 'Fukuro wa irimasen.', 'I do not need a bag.', 'Bags do not come up when buying a ticket.')] },
+  { n: ['十四番線から出ます。', 'Jūyonbansen kara demasu.', 'It leaves from platform 14.'],
+    c: [G('十四番線ですね。ありがとうございます。', 'Jūyonbansen desu ne. Arigatō gozaimasu.', 'Platform 14. Thank you.'), G('もう一度お願いします。', 'Mō ichido onegaishimasu.', 'One more time, please.'), B('さようなら。', 'Sayōnara.', 'Goodbye.', 'Sayonara is a formal farewell, and you have not confirmed the platform yet.')] }
+] },
+{ t: 'Hotel check-in', jp: 'ホテル', d: 'You arrive at a hotel front desk in Osaka.', turns: [
+  { n: ['いらっしゃいませ。ご予約はありますか。', 'Irasshaimase. Go-yoyaku wa arimasu ka?', 'Welcome. Do you have a reservation?'],
+    c: [G('予約しています。', 'Yoyaku shite imasu.', 'I have a reservation.'), B('二人です。', 'Futari desu.', 'Two people.', 'They asked about a reservation, not party size.'), B('いくらですか。', 'Ikura desu ka?', 'How much is it?', 'You have already booked, so price is not the question.')] },
+  { n: ['お名前をお願いします。', 'O-namae o onegaishimasu.', 'Your name, please.'],
+    c: [G('私の名前はジョンです。', 'Watashi no namae wa Jon desu.', 'My name is John.'), G('ジョンです。', 'Jon desu.', 'I am John.'), B('ごちそうさまでした。', 'Gochisōsama deshita.', 'Thank you for the meal.', 'That is for after eating.')] },
+  { n: ['パスポートをお願いします。', 'Pasupōto o onegaishimasu.', 'Your passport, please.'],
+    c: [G('はい、どうぞ。', 'Hai, dōzo.', 'Yes, here you go.'), B('わかりません。', 'Wakarimasen.', 'I do not understand.', 'You can understand this one: they asked for your passport.'), B('乾杯。', 'Kanpai.', 'Cheers!', 'Save the toast for later.')] },
+  { n: ['朝食は七時から十時までです。', 'Chōshoku wa shichiji kara jūji made desu.', 'Breakfast is from 7 to 10.'],
+    c: [G('ありがとうございます。チェックアウトは何時ですか。', 'Arigatō gozaimasu. Chekku-auto wa nanji desu ka?', 'Thank you. What time is check-out?'), G('わかりました。ありがとうございます。', 'Wakarimashita. Arigatō gozaimasu.', 'Understood. Thank you.'), B('助けてください。', 'Tasukete kudasai.', 'Please help me.', 'Nothing is wrong, so this would alarm the staff.')] }
+] },
+{ t: 'Asking directions', jp: '道を聞く', d: 'You are lost on a street in Kyoto and a kind stranger stops.', turns: [
+  { n: ['どうしましたか。', 'Dōshimashita ka?', 'What is the matter?'],
+    c: [G('道に迷いました。', 'Michi ni mayoimashita.', 'I am lost.'), B('袋はいりません。', 'Fukuro wa irimasen.', 'I do not need a bag.', 'This has nothing to do with being lost.'), B('乾杯。', 'Kanpai.', 'Cheers!', 'Wrong moment for a toast.')] },
+  { n: ['どこへ行きますか。', 'Doko e ikimasu ka?', 'Where are you going?'],
+    c: [G('駅へ行きたいです。', 'Eki e ikitai desu.', 'I want to go to the station.'), G('駅はどこですか。', 'Eki wa doko desu ka?', 'Where is the station?'), B('二人です。', 'Futari desu.', 'Two people.', 'They asked where you are going, not how many.')] },
+  { n: ['まっすぐ行って、右に曲がってください。', 'Massugu itte, migi ni magatte kudasai.', 'Go straight, then turn right.'],
+    c: [G('まっすぐ、右ですね。ありがとうございます。', 'Massugu, migi desu ne. Arigatō gozaimasu.', 'Straight, then right. Thank you.'), G('ゆっくりお願いします。', 'Yukkuri onegaishimasu.', 'Slowly, please.'), B('いただきます。', 'Itadakimasu.', 'Let us eat.', 'Wrong moment for this phrase.')] },
+  { n: ['駅まで五分ぐらいです。', 'Eki made gofun gurai desu.', 'The station is about five minutes away.'],
+    c: [G('助かりました。ありがとうございます。', 'Tasukarimashita. Arigatō gozaimasu.', 'That helped a lot. Thank you.'), G('ありがとうございます。', 'Arigatō gozaimasu.', 'Thank you.'), B('具合が悪いです。', 'Guai ga warui desu.', 'I feel sick.', 'That would worry them. You only asked for directions.')] }
+] },
+{ t: 'Clothes shopping', jp: '買い物', d: 'You are browsing a clothing shop in Tokyo.', turns: [
+  { n: ['こちらは新商品です。いかがですか。', 'Kochira wa shinshōhin desu. Ikaga desu ka?', 'This is a new item. How about it?'],
+    c: [G('試着できますか。', 'Shichaku dekimasu ka?', 'Can I try it on?'), B('乾杯。', 'Kanpai.', 'Cheers!', 'This is a shop, not a bar.'), B('切符をください。', 'Kippu o kudasai.', 'A ticket, please.', 'This is a clothing shop, not a ticket counter.')] },
+  { n: ['はい、試着室はこちらです。', 'Hai, shichakushitsu wa kochira desu.', 'Yes, the fitting room is this way.'],
+    c: [G('ありがとうございます。', 'Arigatō gozaimasu.', 'Thank you.'), B('ごちそうさまでした。', 'Gochisōsama deshita.', 'Thank you for the meal.', 'That is for after eating.'), B('さようなら。', 'Sayōnara.', 'Goodbye.', 'You are not leaving yet.')] },
+  { n: ['サイズはいかがですか。', 'Saizu wa ikaga desu ka?', 'How is the size?'],
+    c: [G('ちょっと小さいです。大きいサイズはありますか。', 'Chotto chiisai desu. Ōkii saizu wa arimasu ka?', 'It is a bit small. Do you have a bigger size?'), G('ちょうどいいです。', 'Chōdo ii desu.', 'It fits perfectly.'), B('病院はどこですか。', 'Byōin wa doko desu ka?', 'Where is the hospital?', 'The clerk asked about fit, not health.')] },
+  { n: ['お会計は一万二千円です。', 'Okaikei wa ichiman nisen-en desu.', 'That is 12,000 yen.'],
+    c: [G('免税できますか。', 'Menzei dekimasu ka?', 'Can I get tax-free?'), G('カードは使えますか。', 'Kādo wa tsukaemasu ka?', 'Can I use a card?'), B('助けてください。', 'Tasukete kudasai.', 'Please help me.', 'Nothing is wrong, so this would alarm the clerk.')] }
+] }
+];
 
 // PHRASE DATA (japanese|romaji|english) ----
 const PHD = [
@@ -312,10 +455,13 @@ KD.forEach(([cat, txt]) => { KCATS.push(cat); txt.split('\n').forEach(l => { con
 
 // STATE ----
 const S = {
-  tab: 'kana',
+  tab: 'course',
+  cs: { open: null, got: {}, bad: {} },
+  rp: { sc: null, t: 0, log: [], bad: new Set(), ord: [], score: 0, done: false, rom: true, en: true },
   kana: { script: 'hira', set: 'basic', mode: 'chart', hide: false, q: null, score: store.get('qs', { ok: 0, n: 0, streak: 0, best: 0 }) },
   ph: { cat: 'All', q: '', cover: false, favOnly: false },
   kj: { mode: 'browse', cat: 'All', deck: [], i: 0, flip: false, sheet: null },
+  lessons: new Set(store.get('lessons', [])),
   learned: new Set(store.get('learned', [])),
   fav: new Set(store.get('fav', []))
 };
@@ -326,6 +472,31 @@ function seg(act, name, opts, cur) {
 }
 function chips(act, cats, cur) {
   return '<div class="chips">' + ['All', ...cats].map(c => `<button class="chip${c === cur ? ' on' : ''}" data-a="${act}" data-c="${c}">${c}</button>`).join('') + '</div>';
+}
+
+// COURSE VIEW ----
+function vCourse() {
+  const c = S.cs;
+  if (c.open === null) {
+    const n = S.lessons.size;
+    return `<div class="card"><b>New to Japanese?</b><p class="hint">Do the ${LESSONS.length} lessons in order, about 10 minutes each. Practice reading in the Kana tab, then rehearse real situations in Talk.</p></div>
+    <div class="stats"><span>${n}/${LESSONS.length} lessons complete</span></div>
+    <div class="bar"><i style="width:${n / LESSONS.length * 100}%"></i></div>
+    ${LESSONS.map((l, i) => `<button class="card lesson" data-a="lopen" data-i="${i}"><span class="num${S.lessons.has(i) ? ' dn' : ''}">${S.lessons.has(i) ? '✓' : i + 1}</span><span class="tx"><b>${l.t}</b><br><span class="hint">${l.jp} · ${l.items.length} phrases</span></span></button>`).join('')}`;
+  }
+  const l = LESSONS[c.open];
+  const allGot = l.quiz.every((q, qi) => c.got[qi]);
+  return `<button class="link" data-a="lback">← All lessons</button>
+  <h2>${c.open + 1}. ${l.t} <span class="hint">${l.jp}</span></h2>
+  <div class="card"><ul>${l.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>
+  <h3>Say it (tap to hear)</h3>
+  ${l.items.map((x, i) => `<div class="card ph" data-a="lsay" data-i="${i}"><div class="tx"><div class="jp">${x[0]}</div><div class="rom">${x[1]}</div><div class="en">${x[2]}</div></div><div class="acts"><span class="ib" style="display:grid;place-items:center">▶</span></div></div>`).join('')}
+  <h3>Quick check</h3>
+  ${l.quiz.map((q, qi) => `<div class="card"><b>${q[0]}</b><div class="opts1">${q[1].map((o, oi) => {
+    const cls = c.got[qi] && oi === q[2] ? ' ok' : (c.bad[qi + '-' + oi] ? ' bad' : '');
+    return `<button class="opt${cls}" data-a="lopt" data-q="${qi}" data-o="${oi}">${o}</button>`;
+  }).join('')}</div></div>`).join('')}
+  ${allGot ? '<button class="primary" data-a="lfin">Finish lesson ✓</button>' : '<p class="hint" style="text-align:center">Answer every question correctly to finish.</p>'}`;
 }
 
 // KANA VIEW ----
@@ -387,6 +558,37 @@ function vPh() {
   <div id="phlist">${phCards()}</div>`;
 }
 
+// TALK (ROLE-PLAY) VIEW ----
+function bub(who, d, play) {
+  const r = S.rp;
+  return `<div class="bub ${who === 'n' ? 'npc' : 'me'}"><span class="jp2">${d[0]}</span>${r.rom ? `<span class="rm">${d[1]}</span>` : ''}${r.en ? `<span class="em">${d[2]}</span>` : ''}${play ? '<button class="ib" data-a="rpsay">▶</button>' : ''}</div>`;
+}
+function vRp() {
+  const r = S.rp;
+  if (r.sc === null) {
+    const best = store.get('rpbest', {});
+    return `<div class="card"><b>Practice real conversations</b><p class="hint">A local speaks and you pick the best reply. Tap ▶ to hear them. Wrong answers explain why.</p></div>`
+      + SC.map((s, i) => `<button class="card scene" data-a="rpstart" data-i="${i}"><b>${s.t}</b> <span class="hint">${s.jp}</span><br><span class="hint">${s.d}</span><br><span class="hint">${best[i] !== undefined ? 'Best: ' + best[i] + '/' + s.turns.length + ' first try' : s.turns.length + ' turns'}</span></button>`).join('');
+  }
+  const sc = SC[r.sc];
+  let h = `<div class="stats"><button class="link" data-a="rpback">← All scenes</button><span>${sc.t}</span></div>
+  <div class="togs"><label class="tog"><input type="checkbox" data-a="rprom" ${r.rom ? 'checked' : ''}> Romaji</label><label class="tog"><input type="checkbox" data-a="rpen" ${r.en ? 'checked' : ''}> English</label></div>
+  <p class="hint" style="margin:2px 2px 6px">${sc.d}</p>`;
+  r.log.forEach(e => { h += bub(e.who, e.d); });
+  if (r.done) {
+    h += `<div class="card" style="margin-top:14px;text-align:center"><h2>Scene complete</h2><p>${r.score} of ${sc.turns.length} correct on the first try.</p>
+    <button class="primary" data-a="rpstart" data-i="${r.sc}">Play again</button><button class="link" data-a="rpback">Choose another scene</button></div>`;
+    return h;
+  }
+  const t = sc.turns[r.t];
+  h += bub('n', t.n, true) + '<div class="pick">Pick your reply</div><div id="cur">'
+    + r.ord.map(i => {
+      const c = t.c[i], bad = r.bad.has(i);
+      return `<button class="choice${bad ? ' bad' : ''}" data-a="rpick" data-i="${i}"><span class="jp2">${c[0]}</span>${r.rom ? `<span class="rm">${c[1]}</span>` : ''}${r.en ? `<span class="em">${c[2]}</span>` : ''}${bad ? `<span class="why">${c[4]}</span>` : ''}</button>`;
+    }).join('') + '</div>';
+  return h;
+}
+
 // KANJI VIEW ----
 function kList() { return K.map((x, i) => i).filter(i => S.kj.cat === 'All' || K[i].cat === S.kj.cat); }
 function startDeck() {
@@ -436,9 +638,9 @@ function vRef() {
       + t([['100', 'ひゃく hyaku'], ['300', 'さんびゃく sanbyaku'], ['600', 'ろっぴゃく roppyaku'], ['800', 'はっぴゃく happyaku'], ['1,000', 'せん sen'], ['3,000', 'さんぜん sanzen'], ['8,000', 'はっせん hassen'], ['10,000', 'いちまん ichiman']])
       + '<p>Prices end in 円 (en). ¥1,500 is せんごひゃくえん (sen gohyaku en).</p>'],
     ['Days and time', t([['月曜日', 'getsuyōbi · Monday'], ['火曜日', 'kayōbi · Tuesday'], ['水曜日', 'suiyōbi · Wednesday'], ['木曜日', 'mokuyōbi · Thursday'], ['金曜日', "kin'yōbi · Friday"], ['土曜日', 'doyōbi · Saturday'], ['日曜日', 'nichiyōbi · Sunday']])
-      + t([['今日', 'kyō · today'], ['明日', 'ashita · tomorrow'], ['昨日', 'kinō · yesterday'], ['今', 'ima · now'], ['朝 / 夜', 'asa / yoru · morning / night'], ['午前 / 午後', 'gozen / gogo · AM / PM'], ['〜時 〜分', '-ji -fun · o\'clock, minutes (pun after some numbers)']])],
+      + t([['今日', 'kyō · today'], ['明日', 'ashita · tomorrow'], ['昨日', 'kinō · yesterday'], ['今', 'ima · now'], ['朝 / 夜', 'asa / yoru · morning / night'], ['午前 / 午後', 'gozen / gogo · AM / PM'], ['〜時 〜分', "-ji -fun · o'clock, minutes (pun after some numbers)"]])],
     ['Counters', t([['〜人', 'ひとり (1), ふたり (2), さんにん (3) · people'], ['〜つ', 'ひとつ, ふたつ, みっつ · general items'], ['〜本', 'いっぽん, にほん, さんぼん · long things, bottles'], ['〜枚', 'いちまい, にまい · flat things, tickets'], ['〜個', 'いっこ, にこ · small items'], ['〜階', 'いっかい (1F), さんがい (3F) · floors']])],
-    ['Particles', t([['は (wa)', 'topic marker: 私は学生です (I am a student)'], ['が (ga)', 'subject marker'], ['を (o)', 'object marker: 水をください'], ['に (ni)', 'to, at (time or place): 駅に行きます'], ['へ (e)', 'toward: 東京へ行きます'], ['で (de)', 'at, by means of: 電車で行きます'], ['の (no)', 'of, \'s: 私の名前'], ['も (mo)', 'also, too'], ['と (to)', 'and, with'], ['か (ka)', 'question marker (like a spoken ?)']])],
+    ['Particles', t([['は (wa)', 'topic marker: 私は学生です (I am a student)'], ['が (ga)', 'subject marker'], ['を (o)', 'object marker: 水をください'], ['に (ni)', 'to, at (time or place): 駅に行きます'], ['へ (e)', 'toward: 東京へ行きます'], ['で (de)', 'at, by means of: 電車で行きます'], ['の (no)', "of, 's: 私の名前"], ['も (mo)', 'also, too'], ['と (to)', 'and, with'], ['か (ka)', 'question marker (like a spoken ?)']])],
     ['Pronunciation tips', '<ul><li>Vowels are pure: a, i, u, e, o. Say them short and crisp.</li><li>A macron (ō, ū) means a long vowel. Hold it twice as long: おばさん (aunt) vs おばあさん (grandmother).</li><li>Small っ pauses before the next consonant: きって (stamp) vs きて (come).</li><li>ん is a nasal "n/m/ng" that gets its own beat.</li><li>The u in です (desu) and ます (masu) is nearly silent.</li><li>Japanese r sits between English r, l and d, with a quick tongue tap.</li></ul>'],
     ['Signs you will see', t([['出口 / 入口', 'deguchi / iriguchi · exit / entrance'], ['押 / 引', 'push / pull (on doors)'], ['禁煙', 'no smoking'], ['営業中', 'open for business'], ['準備中', 'preparing (closed for now)'], ['定休日', 'regular closing day'], ['非常口', 'emergency exit'], ['立入禁止', 'no entry'], ['無料', 'free of charge'], ['割引', 'discount'], ['税込 / 税抜', 'tax included / excluded'], ['男 / 女', 'men / women'], ['お手洗い', 'restroom (polite)']])],
     ['Menu decoder', t([['定食', 'teishoku · set meal'], ['丼', 'donburi · rice bowl'], ['ラーメン', 'ramen'], ['うどん / そば', 'udon / soba noodles'], ['寿司 / 刺身', 'sushi / sashimi'], ['天ぷら', 'tempura'], ['焼き鳥', 'yakitori · grilled skewers'], ['とんかつ', 'tonkatsu · breaded pork cutlet'], ['お好み焼き', 'okonomiyaki · savory pancake'], ['生ビール', 'nama biiru · draft beer'], ['食べ放題', 'tabehōdai · all you can eat'], ['飲み放題', 'nomihōdai · all you can drink']])
@@ -452,13 +654,57 @@ function vRef() {
 // RENDER ----
 function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === S.tab));
-  $('#app').innerHTML = { kana: vKana, ph: vPh, kj: vKanji, ref: vRef }[S.tab]();
+  $('#app').innerHTML = { course: vCourse, kana: vKana, ph: vPh, rp: vRp, kj: vKanji, ref: vRef }[S.tab]();
 }
+function toBottom() { setTimeout(() => scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 40); }
 
 // ACTIONS ----
 function jnext() { S.kj.i++; S.kj.flip = false; render(); }
 const H = {
   tab(d) { S.tab = d.t; render(); scrollTo(0, 0); },
+  // course
+  lopen(d) { S.cs = { open: +d.i, got: {}, bad: {} }; render(); scrollTo(0, 0); },
+  lback() { S.cs.open = null; render(); scrollTo(0, 0); },
+  lsay(d) { say(LESSONS[S.cs.open].items[d.i][0]); },
+  lopt(d) {
+    const c = S.cs, q = +d.q, o = +d.o, ans = LESSONS[c.open].quiz[q][2];
+    if (c.got[q]) return;
+    if (o === ans) c.got[q] = true; else c.bad[q + '-' + o] = true;
+    render();
+  },
+  lfin() {
+    S.lessons.add(S.cs.open); store.set('lessons', [...S.lessons]);
+    S.cs.open = null; render(); scrollTo(0, 0); toast('Lesson complete!');
+  },
+  // talk
+  rpstart(d) {
+    const r = S.rp;
+    r.sc = +d.i; r.t = 0; r.log = []; r.bad = new Set(); r.score = 0; r.done = false;
+    r.ord = shuffle(SC[r.sc].turns[0].c.map((x, k) => k));
+    render(); scrollTo(0, 0);
+  },
+  rpback() { S.rp.sc = null; render(); scrollTo(0, 0); },
+  rprom() { S.rp.rom = !S.rp.rom; render(); },
+  rpen() { S.rp.en = !S.rp.en; render(); },
+  rpsay() { const r = S.rp; say(SC[r.sc].turns[r.t].n[0]); },
+  rpick(d) {
+    const r = S.rp, sc = SC[r.sc], t = sc.turns[r.t], i = +d.i, c = t.c[i];
+    if (r.bad.has(i)) return;
+    if (c[3]) {
+      if (!r.bad.size) r.score++;
+      r.log.push({ who: 'n', d: t.n }, { who: 'u', d: c });
+      say(c[0]);
+      r.t++; r.bad = new Set();
+      if (r.t >= sc.turns.length) {
+        r.done = true;
+        const b = store.get('rpbest', {});
+        b[r.sc] = Math.max(b[r.sc] || 0, r.score);
+        store.set('rpbest', b);
+      } else r.ord = shuffle(sc.turns[r.t].c.map((x, k) => k));
+    } else r.bad.add(i);
+    render(); toBottom();
+  },
+  // kana
   ks(d) { S.kana[d.n] = d.v; if (S.kana.mode === 'quiz') newQ(); render(); },
   hide() { S.kana.hide = !S.kana.hide; render(); },
   kt(d, el) { say(d.c); if (S.kana.hide) el.classList.toggle('show'); },
@@ -474,6 +720,7 @@ const H = {
     store.set('qs', s); say(q.it.c); render();
   },
   next() { newQ(); render(); },
+  // phrases
   phcat(d) { S.ph.cat = d.c; render(); },
   phfav() { S.ph.favOnly = !S.ph.favOnly; render(); },
   phcover() { S.ph.cover = !S.ph.cover; render(); },
@@ -485,6 +732,7 @@ const H = {
     store.set('fav', [...S.fav]);
     $('#phlist').innerHTML = phCards();
   },
+  // kanji
   jset(d) { S.kj[d.n] = d.v; if (S.kj.mode === 'flash') startDeck(); render(); },
   jcat(d) { S.kj.cat = d.c; if (S.kj.mode === 'flash') startDeck(); render(); },
   jopen(d) { S.kj.sheet = +d.i; render(); },
